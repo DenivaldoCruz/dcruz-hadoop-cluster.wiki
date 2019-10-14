@@ -128,21 +128,37 @@ $HADOOP_HOME/bin/hdfs dfs -mv <file1> <file2> <file3> <dst>
 $HADOOP_HOME/bin/hdfs dfs -tail [-f] <file>
 $HADOOP_HOME/bin/hdfs dfs -tail name.txt
 $HADOOP_HOME/bin/hdfs dfs -cat name.txt | head -n 1
+```
 
 ### Extra commands
 
 * Show directory information
+
+```
 $HADOOP_HOME/bin/hdfs dfs -stat% r name.txt # replication factor
 $HADOOP_HOME/bin/hdfs dfs -stat% o name.txt #block size
+```
 
 * Return checksum information from a file
+
+```
 $HADOOP_HOME/bin/hdfs dfs -checksum <file>
+```
 
 * Show disk usage
+
+```
 $HADOOP_HOME/bin/hdfs dfs -du -h <directory>
+```
 
 * Display free space
+
+```
 $HADOOP_HOME/bin/hdfs dfs -df -h <directory>
+```
 
 * Create a timestamp log file
+
+```
 $HADOOP_HOME/bin/hdfs dfs -touchz <directory>
+```
