@@ -1,4 +1,3 @@
-## Commands
 ### Inicialização do Hadoop
 * To start Hadoop you must prepare (format) the machine to receive the data. 
 ```$HADOOP_HOME/bin/hadoop namenode -format```
