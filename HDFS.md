@@ -146,3 +146,18 @@ $HADOOP_HOME/bin/hdfs dfs -stat% o name.txt #block size
 * Display free space ```$HADOOP_HOME/bin/hdfs dfs -df -h <directory>```
 
 * Create a timestamp log file ```$HADOOP_HOME/bin/hdfs dfs -touchz <directory>```
+
+* Count number of directories, number of files and file size specified ```$HADOOP_HOME/bin/hdfs dfs -count -h <directory>```
+
+* Change file replication factor ```$HADOOP_HOME/bin/hdfs dfs -setrep <repeats #> <file>```
+
+* Finds all files matching the expression 
+
+```
+$HADOOP_HOME/bin/hdfs dfs -find <path> <search> -print
+
+Examples:
+hdfs dfs -find / -name data
+hdfs dfs -find / -iname Data -print
+hdfs dfs -find input / -name \ *. txt -print
+```
