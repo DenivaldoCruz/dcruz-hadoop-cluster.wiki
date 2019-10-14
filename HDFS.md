@@ -103,3 +103,28 @@ $HADOOP_HOME/bin/hdfs dfs getmerge <src> <dst>
 ```
 $HADOOP_HOME/bin/hdfs dfs moveToLocal <src> <localdst>
 ```
+
+#### HDFS / HDFS
+
+* Copy file or directory
+
+```
+$HADOOP_HOME/bin/hdfs dfs cp <src> <dst>
+
+Arguments: -f and -p
+```
+
+* Move file or directory 
+(Moving files between file systems is not allowed)
+
+```
+$HADOOP_HOME/bin/hdfs dfs mv <src> <dst>
+$HADOOP_HOME/bin/hdfs dfs mv <file1> <file2> <file3> <dst>
+```
+
+* Shows the last 1KB of the file on the console:
+
+```
+$HADOOP_HOME/bin/hdfs dfs tail [-f] <file>
+$HADOOP_HOME/bin/hdfs dfs -tail name.txt
+$HADOOP_HOME/bin/hdfs dfs -cat name.txt | head -n 1
