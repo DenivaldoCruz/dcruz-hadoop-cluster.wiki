@@ -59,7 +59,7 @@ Recursive: -R
 * View file contents
 ```$HADOOP_HOME/bin/hdfs dfs cat <file>```
 
-#### Send Local / HDFS
+#### Ftom Local to HDFS
 
 * Upload file or directory
 
@@ -75,9 +75,31 @@ Arguments
 $HADOOP_HOME/bin/hdfs dfs copyFromLocal <src> <dst>
 ```
 
-* Move file or directory
-
-Put that deletes of the place
+* Move file or directory (Put that deletes of the place)
 ```
 $HADOOP_HOME/bin/hdfs dfs moveFromLocal <src> <dst>
+```
+
+#### From HDFS to Local
+
+* Receive file or directory
+
+```
+$HADOOP_HOME/bin/hdfs dfs get <src> <dst>
+
+Arguments: -p, and - f
+-ignorecrc: Ignore CRC checks on downloaded file (s).
+-crc: Write CRC checksums to downloaded files.
+```
+
+* Creates a single merged file.
+
+```
+$HADOOP_HOME/bin/hdfs dfs getmerge <src> <dst>
+```
+
+* Move to local (Get deleting HDFS copy)
+
+```
+$HADOOP_HOME/bin/hdfs dfs moveToLocal <src> <localdst>
 ```
