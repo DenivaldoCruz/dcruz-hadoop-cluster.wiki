@@ -139,25 +139,10 @@ $HADOOP_HOME/bin/hdfs dfs -stat% r name.txt # replication factor
 $HADOOP_HOME/bin/hdfs dfs -stat% o name.txt #block size
 ```
 
-* Return checksum information from a file
-```
-$HADOOP_HOME/bin/hdfs dfs -checksum <file>
-```
+* Return checksum information from a file ```$HADOOP_HOME/bin/hdfs dfs -checksum <file>```
 
-* Show disk usage
+* Show disk usage ```$HADOOP_HOME/bin/hdfs dfs -du -h <directory>```
 
-```
-$HADOOP_HOME/bin/hdfs dfs -du -h <directory>
-```
+* Display free space ```$HADOOP_HOME/bin/hdfs dfs -df -h <directory>```
 
-* Display free space
-
-```
-$HADOOP_HOME/bin/hdfs dfs -df -h <directory>
-```
-
-* Create a timestamp log file
-
-```
-$HADOOP_HOME/bin/hdfs dfs -touchz <directory>
-```
+* Create a timestamp log file ```$HADOOP_HOME/bin/hdfs dfs -touchz <directory>```
