@@ -140,7 +140,6 @@ $HADOOP_HOME/bin/hdfs dfs -stat% o name.txt #block size
 ```
 
 * Return checksum information from a file
-
 ```
 $HADOOP_HOME/bin/hdfs dfs -checksum <file>
 ```
