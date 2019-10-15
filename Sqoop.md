@@ -64,3 +64,43 @@ sqoop list-tables \
   --username <user> \
   --password <pass>
 ```
+
+#### Queries
+
+1. Run queries on databases
+
+```
+ $ sqoop eval \
+--connect jdbc:mysql://localhost/employees \ 
+--username=root \
+--password=cloudera \
+--query "SELECT * FROM employees limit 15"
+```
+
+2. Create table
+
+```
+$ sqoop eval --connect jdbc:mysql://localhost/employees \
+ --query "create table setor(cod int(2), name varchar(30))"
+
+$ sqoop eval --connect jdbc:mysql://localhost/employees \
+ --query "describe setor"
+```
+
+3. Insert row in table
+
+```
+$ sqoop eval --connect jdbc:mysql://localhost/employees \
+--query "insert into setor values(1,'vendas')"
+```
+
+4. Query table
+
+```
+sqoop eval --connect jdbc:mysql://localhost/employees \
+ --query "select * from setor"
+
+sqoop eval --connect jdbc:mysql://localhost/employees \
+ --query "select * from employees where first_name like ‘A’"
+```
+
