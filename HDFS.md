@@ -135,8 +135,8 @@ $HADOOP_HOME/bin/hdfs dfs -cat name.txt | head -n 1
 * Show directory information
 
 ```
-$HADOOP_HOME/bin/hdfs dfs -stat% r name.txt # replication factor
-$HADOOP_HOME/bin/hdfs dfs -stat% o name.txt #block size
+$HADOOP_HOME/bin/hdfs dfs -stat %r name.txt # replication factor
+$HADOOP_HOME/bin/hdfs dfs -stat %o name.txt #block size
 ```
 
 * Return checksum information from a file ```$HADOOP_HOME/bin/hdfs dfs -checksum <file>```
