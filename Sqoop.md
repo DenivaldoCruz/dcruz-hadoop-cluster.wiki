@@ -27,7 +27,7 @@ $ sqoop import-all-tables
 
 #### Listing database and tables
 
-Listing databases
+1. Listing databases
 
 ```
 sqoop list-databases \
@@ -36,7 +36,7 @@ sqoop list-databases \
   --password senha
 ```
 
-Listing tables
+2. Listing tables
 
 ```
 sqoop list-tables \
