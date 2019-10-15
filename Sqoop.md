@@ -18,7 +18,7 @@ list-databases
 list-tables
 ```
 
-#### Basic commands
+### Basic commands
 
 ```
 $ sqoop version
@@ -33,7 +33,7 @@ $ sqoop help import
 
 $ sqoop import-all-tables
 ```
-#### DB Connection
+### DB Connection
 1. Connection info
 * Database type (MySQL, Oracle etc)
 * Hostname
@@ -45,9 +45,9 @@ $ sqoop import-all-tables
   --username <user> \
   --password <pass>
 
-#### Listing database and tables
+### Listing database and tables
 
-##### 1. Listing databases
+#### 1. Listing databases
 
 ```
 sqoop list-databases \
@@ -56,7 +56,7 @@ sqoop list-databases \
   --password senha
 ```
 
-2. Listing tables
+#### 2. Listing tables
 
 ```
 sqoop list-tables \
@@ -65,9 +65,9 @@ sqoop list-tables \
   --password <pass>
 ```
 
-#### Queries
+### Queries
 
-1. Run queries on databases
+#### 1. Run queries on databases
 
 ```
  $ sqoop eval \
@@ -77,7 +77,7 @@ sqoop list-tables \
 --query "SELECT * FROM employees limit 15"
 ```
 
-2. Create table
+#### 2. Create table
 
 ```
 $ sqoop eval --connect jdbc:mysql://localhost/employees \
@@ -87,14 +87,14 @@ $ sqoop eval --connect jdbc:mysql://localhost/employees \
  --query "describe setor"
 ```
 
-3. Insert row in table
+#### 3. Insert row in table
 
 ```
 $ sqoop eval --connect jdbc:mysql://localhost/employees \
 --query "insert into setor values(1,'vendas')"
 ```
 
-4. Query table
+#### 4. Query table
 
 ```
 sqoop eval --connect jdbc:mysql://localhost/employees \
