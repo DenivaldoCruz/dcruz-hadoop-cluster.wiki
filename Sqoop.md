@@ -1,4 +1,24 @@
-### Basic commands
+### Commands
+
+```
+$ sqoop <comando>
+help
+version
+import
+import-all-tables
+export
+validation
+job
+metastore
+merge
+codegen
+create-hive-table
+eval
+list-databases
+list-tables
+```
+
+#### Basic commands
 
 ```
 $ sqoop version
