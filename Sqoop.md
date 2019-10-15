@@ -67,7 +67,7 @@ sqoop list-tables \
 
 ### Queries
 
-#### 1. Run queries on databases
+#### 1. Running queries on databases
 
 ```
  $ sqoop eval \
@@ -77,7 +77,7 @@ sqoop list-tables \
 --query "SELECT * FROM employees limit 15"
 ```
 
-#### 2. Create table
+#### 2. Creating table
 
 ```
 $ sqoop eval --connect jdbc:mysql://localhost/employees \
@@ -87,14 +87,14 @@ $ sqoop eval --connect jdbc:mysql://localhost/employees \
  --query "describe setor"
 ```
 
-#### 3. Insert row in table
+#### 3. Inserting row in table
 
 ```
 $ sqoop eval --connect jdbc:mysql://localhost/employees \
 --query "insert into setor values(1,'vendas')"
 ```
 
-#### 4. Query table
+#### 4. Querying table
 
 ```
 sqoop eval --connect jdbc:mysql://localhost/employees \
@@ -102,5 +102,19 @@ sqoop eval --connect jdbc:mysql://localhost/employees \
 
 sqoop eval --connect jdbc:mysql://localhost/employees \
  --query "select * from employees where first_name like ‘A’"
+```
+
+### Importing Data
+
+#### 1. Importing data from RDBMS into HDFS
+
+```
+$ sqoop import --connect jdbc:mysql://localhost \
+--username=<user> \
+--password=<pass>
+
+$ sqoop import --connect jdbc:mysql://localhost \
+--username=<user> \
+--passwordFile ${user.home}/ .password
 ```
 
