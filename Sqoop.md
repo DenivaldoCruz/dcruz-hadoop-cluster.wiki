@@ -47,7 +47,7 @@ $ sqoop import-all-tables
 
 #### Listing database and tables
 
-1. Listing databases
+##### 1. Listing databases
 
 ```
 sqoop list-databases \
