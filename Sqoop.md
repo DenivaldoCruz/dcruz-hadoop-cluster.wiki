@@ -13,21 +13,21 @@ $ sqoop help import
 
 $ sqoop import-all-tables
 ```
-### DB Connection
-#### 1. Connection info
+#### DB Connection
+1. Connection info
 * Database type (MySQL, Oracle etc)
 * Hostname
 * Port number
 * Database Name (list-databases)
 
-#### 2. Command
+2. Command
   --connect <connection> \
   --username <user> \
   --password <pass>
 
-### Listing database and tables
+#### Listing database and tables
 
-#### 3. Listing databases
+Listing databases
 
 ```
 sqoop list-databases \
@@ -35,7 +35,8 @@ sqoop list-databases \
   --username usuario \
   --password senha
 ```
-#### 4. Listing tables
+
+Listing tables
 
 ```
 sqoop list-tables \
