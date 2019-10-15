@@ -59,7 +59,7 @@ Recursive: -R
 * View file contents
 ```$HADOOP_HOME/bin/hdfs dfs -cat <file>```
 
-#### Ftom Local to HDFS
+#### From Local to HDFS
 
 * Upload file or directory
 
