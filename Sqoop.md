@@ -147,4 +147,19 @@ mysql> GRANT ALL PRIVILEGES ON *.* TO ''@'namenode.hadoop' WITH GRANT OPTION;
 mysql>GRANT ALL PRIVILEGES ON *.* TO ''@'datanode1.hadoop' WITH GRANT OPTION;
 mysql>GRANT ALL PRIVILEGES ON *.* TO ''@'datanode2.hadoop' WITH GRANT OPTION;
 
+#### 4. Storing in a different directory
+
+By default, Sqoop stores data in home directory on HDFS. Ex. /user/<username>/<tablename>
+
+* --target-dir: To store data in a specific directory
+
+```
+$ sqoop … --target-dir /user/cloudera/db
+```
+
+* --warehouse-dir: To store date in base directory
+
+```
+$ sqoop … --warehouse-dir /user/cloudera/db
+```
 
