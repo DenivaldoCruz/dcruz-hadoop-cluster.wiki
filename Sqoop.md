@@ -235,3 +235,43 @@ $ sqoop …  --as-avrodatafile
 ```
 $ sqoop …  --as-sequencefile
 ```
+
+#### 9. Compression
+
+By default, Sqoop compress data by gzip.
+
+* Gzip
+* Deflate
+* Snappy
+* Others
+
+Supported codecs: /etc/hadoop/conf/core-site.xml
+
+--compression-codec: Compress file
+
+```
+$ --compress --compression-codec \ org.apache.hadoop.io.compress.SnappyCode
+org.apache.hadoop.io.compress.GzipCodec
+org.apache.hadoop.io.compress.BZip2Codec
+```
+
+#### 10. Blank fields in DB
+
+By default, Sqoop imports null data as null string
+
+* Defined value for a numeric null field.
+
+```
+$ sqoop … --null-non-string '-1'
+```
+
+* Defined value for a string null field.
+```
+$ sqoop … --null-string 'NA'
+```
+
+```
+$ sqoop … --null-non-string '\\N' \
+--null-string ‘\\N’
+```
+
