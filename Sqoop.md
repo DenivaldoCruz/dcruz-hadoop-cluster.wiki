@@ -190,3 +190,48 @@ Specify delimiter
 
 $ ... --fields-terminated-by "\t"
 
+#### 7. Quantidade de  Mapeadores
+
+* -m, ou –num-mappers - Quantidade de mapeadores:
+
+```
+$ sqoop ... -m 2
+```
+
+* Division applied by primary key: -num-mappers 8
+
+* Divide mappers in a column without key: -split-by
+
+```
+$ sqoop … -split-by: id
+```
+
+* Not numeric column type:
+
+```
+$ sqoop … –split-by: name
+```
+
+#### 8. Data format
+
+By default, Sqoop stores data in text format.
+
+* Text format file (Default)
+```
+$ sqoop … --as-textfile
+```
+
+* Parquet file format
+```
+$ sqoop … --as-parquetfile
+```
+
+* Avro file format
+```
+$ sqoop …  --as-avrodatafile
+```
+
+* Sequence file format
+```
+$ sqoop …  --as-sequencefile
+```
