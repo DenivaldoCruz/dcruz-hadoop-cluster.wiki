@@ -154,12 +154,27 @@ By default, Sqoop stores data in home directory on HDFS. Ex. /user/<username>/<t
 * --target-dir: To store data in a specific directory
 
 ```
-$ sqoop … --target-dir /user/cloudera/db
+$ sqoop ... --target-dir /user/cloudera/db
 ```
 
 * --warehouse-dir: To store date in base directory
 
 ```
-$ sqoop … --warehouse-dir /user/cloudera/db
+$ sqoop ... --warehouse-dir /user/cloudera/db
 ```
 
+#### 5. Storing in a existing directory
+
+By default, Sqoop fails importing data if the target directory already exists.
+
+* -delete-target-dir: Overwrites the existing directory
+
+```
+$ sqoop ... --warehouse-dir /user/cloudera/db -delete-target-dir
+```
+
+* -append: Appends data in the existing directory.
+
+```
+$ sqoop ... --warehouse-dir /user/cloudera/db -append
+```
