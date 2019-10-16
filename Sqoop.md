@@ -178,3 +178,15 @@ $ sqoop ... --warehouse-dir /user/cloudera/db -delete-target-dir
 ```
 $ sqoop ... --warehouse-dir /user/cloudera/db -append
 ```
+
+#### 6. Different delimiters
+
+By default, Sqoop generates text files with fields splitted by commas and lines terminated by \n.
+--fields-terminated-by <delimitador>
+--lines-terminated-by <delimitador>
+
+Specify delimiter
+‘anything’, \b (backspace), \n (newline), \t (tab), \0 (NUL)
+
+$ ... --fields-terminated-by "\t"
+
