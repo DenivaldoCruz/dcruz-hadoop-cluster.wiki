@@ -250,9 +250,12 @@ Supported codecs: /etc/hadoop/conf/core-site.xml
 --compression-codec: Compress file
 
 ```
-$ --compress --compression-codec \ org.apache.hadoop.io.compress.SnappyCode
-org.apache.hadoop.io.compress.GzipCodec
-org.apache.hadoop.io.compress.BZip2Codec
+$ --compress --compression-codec 
+--compress --compression-codec=snappy
+--compress --compression-codec=gzip  
+--compress --compression-codec=bzip2 
+--compress --compression-codec=deflate
+--compress --compression-codec=lz4
 ```
 
 #### 10. Blank fields in DB
