@@ -124,7 +124,7 @@ $ sqoop import --connect jdbc:mysql://localhost \
 
 ```
 $ sqoop import --table employees \
---connect jdbc:mysql://localhost/employees \
+--connect jdbc:mysql://namenode/employees \
 --username=root \
 --password=cloudera 
 ```
