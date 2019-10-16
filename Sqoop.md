@@ -118,3 +118,21 @@ $ sqoop import --connect jdbc:mysql://localhost \
 --passwordFile ${user.home}/ .password
 ```
 
+#### 2. Importing table, column and row
+
+```
+* table: Imports only a table
+
+$ sqoop import --table employees \
+--connect jdbc:mysql://localhost/employees \
+--username=root \
+--password=cloudera 
+
+* columns: Imports specific columns
+
+$ sqoop … --columns "id,last_name"
+
+* where: Import specific rows
+$ sqoop … --where "state='SP'"
+
+```
