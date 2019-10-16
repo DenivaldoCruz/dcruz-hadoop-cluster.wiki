@@ -132,11 +132,11 @@ $ sqoop import --table employees \
 * columns: Imports specific columns
 
 ```
-$ sqoop … --columns "id,last_name"
+$ sqoop ... --columns "id,last_name"
 ```
 
 * where: Import specific rows
 
 ```
-$ sqoop … --where "state='SP'"
+$ sqoop ... --where "state='SP'"
 ```
