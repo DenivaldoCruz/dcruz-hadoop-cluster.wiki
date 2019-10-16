@@ -140,3 +140,11 @@ $ sqoop ... --columns "id,last_name"
 ```
 $ sqoop ... --where "state='SP'"
 ```
+
+Note: In case you face some problem while importing with table option, try to run the following commands on mysql:
+
+mysql> GRANT ALL PRIVILEGES ON *.* TO ''@'namenode.hadoop' WITH GRANT OPTION;
+mysql>GRANT ALL PRIVILEGES ON *.* TO ''@'datanode1.hadoop' WITH GRANT OPTION;
+mysql>GRANT ALL PRIVILEGES ON *.* TO ''@'datanode2.hadoop' WITH GRANT OPTION;
+
+
