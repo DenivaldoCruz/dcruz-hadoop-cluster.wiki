@@ -278,3 +278,28 @@ $ sqoop … --null-non-string '\\N' \
 --null-string ‘\\N’
 ```
 
+#### 10. Incremental Load
+
+Append data to an existing dataset on HDFS.
+
+* Append
+
+```
+$ sqoop ... --append --where ‘id_venda > 10’
+```
+
+* Overwrite data in relation of a column and id of a growing value
+
+```
+$ sqoop … --incremental append \
+--check-column id_venda \
+--last-value 50
+```
+
+* Overwrite data in relation of a column and date/time value
+
+```
+$ sqoop … --incremental lastmodified \
+--check-column data_venda \
+--last-value '2019-01-18'
+```
