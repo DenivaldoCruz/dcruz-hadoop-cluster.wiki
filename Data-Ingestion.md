@@ -27,3 +27,26 @@ create external table sakila.city(city_id int, city String, country_id int, last
 stored as parquetfile
 location '/user/hive/warehouse/city';
 ```
+
+### Spark - Scala
+
+```
+val customerDF = spark.read.table("sakila.customer")
+customerDF.printSchema()
+customerDF.show()
+
+val addressDF = spark.read.parquet("hdfs:///user/hive/warehouse/address")
+addressDF.printSchema
+addressDF.show()
+
+val cityDF = spark.read.table("sakila.city")
+cityDF printSchema
+cityDF show
+
+```
+
+#### Inner Join
+
+```
+val customerAddressDF = customerDF.join(addressDF, customerDF("address_id") === addressDF("address_id"))
+```
