@@ -1,0 +1,29 @@
+## Data Ingestion with Sqoop / HDFS / Hive / Spark
+
+### Sqoop
+
+```
+sqoop import --connect jdbc:mysql://namenode/sakila --username root --table customer --as-parquetfile --compress --compression-codec snappy --delete-target-dir --warehouse-dir /user/hive/warehouse
+sqoop import --connect jdbc:mysql://namenode/sakila --username root --table address --as-parquetfile --compress --compression-codec snappy --delete-target-dir --warehouse-dir /user/hive/warehouse
+sqoop import --connect jdbc:mysql://namenode/sakila --username root --table city --as-parquetfile --compress --compression-codec snappy --delete-target-dir --warehouse-dir /user/hive/warehouse
+```
+
+### Hive
+
+```
+create database sakila;
+
+create external table sakila.customer(customer_id int, store_id int, first_name String, last_name String,
+email String, address_id int, active Boolean, create_date bigint, last_update bigint)
+stored as parquetfile
+location '/user/hive/warehouse/customer';
+
+create external table sakila.address(address_id int, address String, address2 String, district String,
+city_id int, postal_code String, phone String, last_update bigint)
+stored as parquetfile
+location '/user/hive/warehouse/address';
+
+create external table sakila.city(city_id int, city String, country_id int, last_update bigint)
+stored as parquetfile
+location '/user/hive/warehouse/city';
+```
