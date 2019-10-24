@@ -1,5 +1,6 @@
-## Reading data
+## Part 1
 
+### Reading Data
 ```
 val customerDF = spark.read.table("sakila.customer")
 customerDF.printSchema()
