@@ -48,5 +48,25 @@ cityDF show
 #### Inner Join
 
 ```
-val customerAddressDF = customerDF.join(addressDF, customerDF("address_id") === addressDF("address_id"))
+val customerAddressDF = customerDF.join(addressDF, customerDF("address_id") === addressDF("address_id")).drop(customerDF("address_id")).drop(addressDF("last_update"))
+```
+
+* Saving joined dataframe on Hive 
+
+```
+customerAddressDF.write.saveAsTable("sakila.customer_address")
+```
+
+#### Exercises – Join and Schema
+```
+val alunosDF = spark.read.option("header", true).option("inferSchema", true).csv("file:///home/hdpuser/data/escola/alunos.csv")
+
+val cursosDF = spark.read.option("header", true).option("inferSchema", true).csv("file:///home/hdpuser/data/escola/cursos.csv")
+
+val alunos_cursosDF = alunosDF.join(cursosDF.withColumnRenamed("nome", "nome_curso"), alunosDF("id_curso") === cursosDF("id_curso")).drop(alunosDF("id_curso")).drop(alunosDF("nivel"))
+
+alunos_cursosDF.printSchema
+
+val options = Map("path" -> "/user/hive/warehouse") 
+alunos_cursosDF.write.options(options).format("parquet").saveAsTable("dcruz.tb_alunos_cursos")
 ```
