@@ -173,3 +173,15 @@ scala>
 scala> spark.sql("select nome, id_discente, ano_ingresso from tab_alunos where ano_ingresso >= 2018 order by nome").count()
 res39: Long = 4266    
 ```
+
+## Part 2
+
+### Datasets
+
+#### Creating dataset from a RDD
+
+val alunosRDD = sc.textFile("file:///home/hdpuser/data/escola/alunos.csv").map(_.split("\n")).map(fields => (Aluno(fields(0).toInt, fields(1))))
+
+val alunosRDD = sc.textFile("file:///home/hdpuser/data/escola/alunos.csv").map(_.split("\n"))
+
+val header = alunosRDD.first
