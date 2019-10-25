@@ -29,3 +29,39 @@ In your sbt project, add the following library dependency.
 ``libraryDependencies += "org.apache.kafka" %% "kafka" % "2.1.0"``
 
 ####  Publishing messages into Kafka topic
+
+```
+import java.util.Properties
+
+import org.apache.kafka.clients.producer._
+
+class Producer {
+
+  def main(args: Array[String]): Unit = {
+
+    writeToKafka("msgtopic")
+
+  }
+
+  def writeToKafka(topic: String): Unit = {
+
+    val props = new Properties()
+
+    props.put("bootstrap.servers", "namenode:9092")
+
+    props.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+
+    props.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+
+    val producer = new KafkaProducer[String, String](props)
+
+    val record = new ProducerRecord[String, String](topic, "key", "value")
+
+    producer.send(record)
+
+    producer.close()
+
+  }
+
+}
+```
