@@ -195,9 +195,22 @@ root
 scala> println(alunosDF.first)
 Aluno(18957,"ABELARDO DA SILVA COELHO")
 
+#### Saving Dataset
 
+alunosDF.write.json("alunos_df_json")
 
+#### Transformations
 
-val alunosRDD = sc.textFile("file:///home/hdpuser/data/escola/alunos.csv").map(_.split("\n"))
-
-val header = alunosRDD.first
+* Typed transformations which create a new Dataset
+** Filter
+Distinct
+Limit
+Sort
+groupByKey
+Transformações não tipadas retornam DataFrames ou colunas não tipadas
+Não preserva o tipo de dados no Dataset pai
+Join
+groupBy
+Col
+Drop
+Select
