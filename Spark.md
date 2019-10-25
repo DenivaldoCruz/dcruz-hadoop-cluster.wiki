@@ -178,7 +178,7 @@ res39: Long = 4266
 
 ### Datasets
 
-#### Creating dataset from a RDD
+#### Creating dataset from RDD
 
 ```
 case class Aluno(id: String, nome: String)
@@ -199,6 +199,31 @@ Aluno(18957,"ABELARDO DA SILVA COELHO")
 #### Saving Dataset
 
 alunosDF.write.json("alunos_df_json")
+```
+
+#### Creating dataset from DataFrame
+
+```
+case class Aluno(id: String, nome: String)
+
+scala> val alunosDF = spark.read.json("alunos_df_json")
+alunosDF: org.apache.spark.sql.DataFrame = [id: string, nome: string]           
+
+scala> val alunosDS = alunosDF.as[Aluno]
+alunosDS: org.apache.spark.sql.Dataset[Aluno] = [id: string, nome: string]
+
+scala> alunosDS.show
++-----+--------------------+
+|   id|                nome|
++-----+--------------------+
+|18957|"ABELARDO DA SILV...|
+|  553|"ABIEL GODOY MARI...|
+|17977|"ABIGAIL ANTUNES ...|
+|16613|"ABIGAIL FERNANDA...|
+|17398|"ABIGAIL JOSIANE ...|
++-----+--------------------+
+only showing top 20 rows
+
 ```
 
 #### Transformations
