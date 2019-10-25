@@ -253,13 +253,12 @@ It does not preserve the data type of the parent Dataset.
 * Not typed: DataFrame
 
 ```
-scala> val sortedDS = regDS.sort("name") 
-sortedDS: org.apache.spark.sql.Dataset[Name] = [id: int, name: string]
+scala> val sortedDS = alunosDS.sort("nome") 
+sortedDS: org.apache.spark.sql.Dataset[Aluno] = [id: string, nome: string]
 
-scala> val nameDF = regDS.select("name") 
-nameDF: org.apache.spark.sql.DataFrame = [name: string]
+scala> val nomeDF = alunosDS.select("nome")
+nomeDF: org.apache.spark.sql.DataFrame = [nome: string]
 
-scala> val combineDF = regDS.sort(“name").
-where("id > 10").select(“name")
+scala> val combineDF = alunosDS.sort("nome").where("id > 10").select("nome")
 combineDF: org.apache.spark.sql.DataFrame = [name: string]
 ```
