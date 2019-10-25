@@ -189,20 +189,20 @@ case class Aluno(id: String, nome: String)
 
 val alunosRDD = sc.textFile("file:///home/hdpuser/data/escola/alunos.csv").map(_.split("\n")).map(_(0).split(",")).filter(_(0)!="id_discente").map(x => Aluno(x(0), x(1)))
 
-scala> val alunosDF = spark.createDataset(alunosRDD)
-alunosDF: org.apache.spark.sql.Dataset[Aluno] = [id: string, nome: string]
+scala> val alunosDS = spark.createDataset(alunosRDD)
+alunosDS: org.apache.spark.sql.Dataset[Aluno] = [id: string, nome: string]
 
-scala> alunosDF.printSchema
+scala> alunosDS.printSchema
 root
  |-- id: string (nullable = true)
  |-- nome: string (nullable = true)
 
-scala> println(alunosDF.first)
+scala> println(alunosDS.first)
 Aluno(18957,"ABELARDO DA SILVA COELHO")
 
 #### Saving Dataset
 
-alunosDF.write.json("alunos_df_json")
+alunosDS.write.json("alunos_df_json")
 ```
 
 #### Creating dataset from DataFrame
