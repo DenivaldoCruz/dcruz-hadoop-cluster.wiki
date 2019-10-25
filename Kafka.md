@@ -21,3 +21,11 @@ $KAFKA_HOME/bin/kafka-console-producer.sh --broker-list namenode:9092 --topic ms
 ```
 $KAFKA_HOME/bin/kafka-console-consumer.sh --bootstrap-server namenode:9092 --topic msgtopic --from-beginning
 ```
+
+### Kafka With Scala
+
+In your sbt project, add the following library dependency.
+
+``libraryDependencies += "org.apache.kafka" %% "kafka" % "2.1.0"``
+
+####  Publishing messages into Kafka topic
