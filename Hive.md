@@ -52,14 +52,14 @@ hdfs dfs -put names/yob2017.txt /user/aluno/dcruz/data/nascimento/ano=2017/
 
 1. Verificar se existe o arquivo no HDFS “/user/aluno/<nome>/data/populacaoLA.csv”, senão adiciona-lo
 2. Criar a Tabela Hive no BD <nome>
-* Tabela interna: pop
-* Campos:
- * zip_code - int
-total_population - int
-median_age - float
-total_males - int
-total_females - int
-total_households - int
+* * Tabela interna: pop
+* * Campos:
+* zip_code - int
+* total_population - int
+* median_age - float
+* total_males - int
+* total_females - int
+* total_households - int
 average_household_size - float
 Propriedades
 Delimitadores: Campo ‘,’ | Linha ‘\n’
