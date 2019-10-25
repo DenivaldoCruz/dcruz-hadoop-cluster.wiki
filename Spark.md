@@ -176,6 +176,10 @@ res39: Long = 4266
 
 ## Part 2
 
+### RDD
+
+## Part 3
+
 ### Datasets
 
 #### Creating dataset from RDD
