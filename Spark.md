@@ -180,6 +180,7 @@ res39: Long = 4266
 
 #### Creating dataset from a RDD
 
+```
 case class Aluno(id: String, nome: String)
 
 val alunosRDD = sc.textFile("file:///home/hdpuser/data/escola/alunos.csv").map(_.split("\n")).map(_(0).split(",")).filter(_(0)!="id_discente").map(x => Aluno(x(0), x(1)))
@@ -198,19 +199,29 @@ Aluno(18957,"ABELARDO DA SILVA COELHO")
 #### Saving Dataset
 
 alunosDF.write.json("alunos_df_json")
+```
 
 #### Transformations
 
-* Typed transformations which create a new Dataset
-** Filter
-Distinct
-Limit
-Sort
-groupByKey
-Transformações não tipadas retornam DataFrames ou colunas não tipadas
-Não preserva o tipo de dados no Dataset pai
-Join
-groupBy
-Col
-Drop
-Select
+Typed transformations which create a new Dataset:
+* Filter
+* Distinct
+* Limit
+* Sort
+* groupByKey
+
+Non typed transformations return non typed DataFrames or columns.
+It does not preserve the data type of the parent Dataset.
+* Join
+* groupBy
+* Col
+* Drop
+* Select
+
+#### Transformation Examples
+
+* Typed: Dataset
+* Not typed: DataFrame
+
+```
+```
