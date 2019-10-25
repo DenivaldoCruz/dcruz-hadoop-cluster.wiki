@@ -1,12 +1,23 @@
-### To start Kafka manually
+### Starting Kafka manually
 
 Log in as root (as described above) and executing the command ``"$KAFKA_HOME/bin/kafka-server-start.sh -daemon $KAFKA_HOME/config/server.properties"``
-    Kafka topics can be created by "hdpuser" with root priviledges
 
-sudo $KAFKA_HOME/bin/kafka-topics.sh --create --zookeeper namenode:2181 --replication-factor 1 --partitions 1 --topic test
+### Creating topics
 
+Kafka topics can be created by any user with root privileges
+
+```
 $KAFKA_HOME/bin/kafka-topics.sh --create --zookeeper namenode:2181 --replication-factor 1 --partitions 3 --topic msgtopic
+```
 
+### Running producer and sending messages to a topic
+
+```
 $KAFKA_HOME/bin/kafka-console-producer.sh --broker-list namenode:9092 --topic msgtopic
+```
 
+### Running consumer and reading all messages from a topic
+
+```
 $KAFKA_HOME/bin/kafka-console-consumer.sh --bootstrap-server namenode:9092 --topic msgtopic --from-beginning
+```
