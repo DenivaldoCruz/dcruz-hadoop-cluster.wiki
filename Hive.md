@@ -1,3 +1,7 @@
+## Exercícios
+
+### Exercícios
+
 create external table user(
 id int,
 name String,
