@@ -9,8 +9,8 @@
 3. Criar uma tabela externa no Hive com os parâmetros:
 * Tabela: nascimento
 * Campos: 
-* * nome (String), 
-* * sexo (String) e 
+* * nome (String)
+* * sexo (String)
 * * frequencia (int)
 * Partição: ano
 * Delimitadores: Campo ‘,’Linha ‘\n’
@@ -55,24 +55,24 @@ hdfs dfs -put names/yob2017.txt /user/aluno/dcruz/data/nascimento/ano=2017/
 
 1. Verificar se existe o arquivo no HDFS “/user/aluno/<nome>/data/populacaoLA.csv”, senão adiciona-lo
 2. Criar a Tabela Hive no BD <nome>
-* * Tabela interna: pop
-* * Campos:
-* zip_code - int
-* total_population - int
-* median_age - float
-* total_males - int
-* total_females - int
-* total_households - int
-average_household_size - float
-Propriedades
-Delimitadores: Campo ‘,’ | Linha ‘\n’
-Sem Partição
-Tipo do arquivo: Texto
-tblproperties("skip.header.line.count"="1")’
-Visualizar a descrição da tabela pop
+* Tabela interna: pop
+* Campos:
+* * zip_code - int 
+* * total_population - int
+* * median_age - float
+* * total_males - int
+* * total_females - int
+* * total_households - int
+* * average_household_size - float
+* Delimitadores: Campo ‘,’ | Linha ‘\n’
+* Sem Partição
+* Tipo do arquivo: Texto
+* tblproperties("skip.header.line.count"="1")’
+* Visualizar a descrição da tabela pop
 
-Solução:
+### Solução 01
 
+```
 create table pop (
 zip_cod int,
 total_population int,
@@ -87,12 +87,14 @@ fields terminated by ','
 lines terminated by '\n'
 stored as textfile
 tblproperties("skip.header.line.count"="1");
-
+```
+```
 --load data local inpath '/user/aluno/dcruz/data/populacaoLA.csv'
-
 load data inpath '/user/aluno/dcruz/data/populacaoLA.csv'
 overwrite into table pop;
+```
 
+```
 create table pop_parquet (
 zip_cod int,
 total_population int,
@@ -105,8 +107,9 @@ average_household_size float
 stored as parquet;
 
 insert into pop_parquet select * from pop;
+```
 
-
+```
 create table pop_parquet_snappy (
 zip_cod int,
 total_population int,
@@ -120,3 +123,4 @@ stored as parquet
 tblproperties('parquet.compress'='SNAPPY');
 
 insert into pop_parquet_snappy select * from pop;
+```
