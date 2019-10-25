@@ -54,7 +54,7 @@ hdfs dfs -put names/yob2017.txt /user/aluno/dcruz/data/nascimento/ano=2017/
 2. Criar a Tabela Hive no BD <nome>
 * Tabela interna: pop
 * Campos:
-* * zip_code - int
+ * zip_code - int
 total_population - int
 median_age - float
 total_males - int
