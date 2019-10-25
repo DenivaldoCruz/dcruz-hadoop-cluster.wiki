@@ -9,9 +9,9 @@
 3. Criar uma tabela externa no Hive com os parâmetros:
 * Tabela: nascimento
 * Campos: 
- ** nome (String), 
- ** sexo (String) e 
- ** frequencia (int)
+ * nome (String), 
+ * sexo (String) e 
+ * frequencia (int)
 * Partição: ano
 * Delimitadores: Campo ‘,’Linha ‘\n’
 * Salvar - Tipo do arquivo: texto; Local: '/user/aluno/<nome>/data/nascimento’
