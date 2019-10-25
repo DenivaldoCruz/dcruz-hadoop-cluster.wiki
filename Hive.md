@@ -48,13 +48,13 @@ add partition(ano='2017');
 hdfs dfs -put names/yob2017.txt /user/aluno/dcruz/data/nascimento/ano=2017/
 ```
 
-Exercicio 03
+### Exercicio 03
 
 1. Verificar se existe o arquivo no HDFS “/user/aluno/<nome>/data/populacaoLA.csv”, senão adiciona-lo
 2. Criar a Tabela Hive no BD <nome>
-a. Tabela interna: pop
-b. Campos:
-zip_code - int
+* Tabela interna: pop
+* Campos:
+* * zip_code - int
 total_population - int
 median_age - float
 total_males - int
