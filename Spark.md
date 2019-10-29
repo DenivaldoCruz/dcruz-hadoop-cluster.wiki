@@ -288,18 +288,30 @@ Submit options:
 
 ### Spark Streaming
 
-#### Basics
+#### Basic Concepts
 
 Creating a 2 seconds interval context
 
 ```
 scala> import org.apache.spark.SparkContext  \\ shell não
+
 scala> import org.apache.spark.streaming._
 
 scala> val sc = new SparkContext() \\ shell não
 
 scala> val ssc = new StreamingContext(sc,Seconds(2))
-ssc: org.apache.spark.streaming.StreamingContext = org.apache.spark.streaming.StreamingContext@1b1d93e9
+
+scala> val dstr = ssc.socketTextStream("localhost", 9999)
+
+scala> val palavras = dstr.flatMap(_.split("\\W"))
+
+scala> val contarP = palavras.map((_,1)).reduceByKey(_ + _)
+
+scala> contarP.print()
+
+scala>  ssc.start()
+
+scala>  ssc.awaitTermination()
 ```
 
 
