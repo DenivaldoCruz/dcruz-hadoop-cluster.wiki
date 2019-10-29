@@ -290,7 +290,7 @@ Submit options:
 
 #### Basic Concepts
 
-Creating a 2 seconds interval context
+Create a 2 seconds interval context
 
 ```
 scala> import org.apache.spark.SparkContext  \\ shell não
@@ -301,20 +301,29 @@ scala> val sc = new SparkContext() \\ shell não
 
 scala> val ssc = new StreamingContext(sc,Seconds(2))
 
-scala> val dstr = ssc.socketTextStream("localhost", 9999)
+```
+Create a Dstream to capture session data on localhost port 9999 
 
+```
+scala> val dstr = ssc.socketTextStream("localhost", 9999)
+```
+
+Create a MapReduce in Spark to count words
+
+```
 scala> val palavras = dstr.flatMap(_.split("\\W"))
 
 scala> val contarP = palavras.map((_,1)).reduceByKey(_ + _)
 
 scala> contarP.print()
+```
+Start created context
 
+Send messages to port 9999 and receive on Spark
+
+```
 scala>  ssc.start()
 
 scala>  ssc.awaitTermination()
 ```
 
-
-
-
-Creating a 
