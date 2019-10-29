@@ -262,3 +262,13 @@ nomeDF: org.apache.spark.sql.DataFrame = [nome: string]
 scala> val combineDF = alunosDS.sort("nome").where("id > 10").select("nome")
 combineDF: org.apache.spark.sql.DataFrame = [name: string]
 ```
+
+## Part 4
+
+### Applications
+
+#### Running a Spark Application
+
+``
+spark-submit --class NameList MyJarFile.jar people.json namelist/
+``
