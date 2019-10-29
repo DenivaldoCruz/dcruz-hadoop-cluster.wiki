@@ -317,6 +317,7 @@ scala> val contarP = palavras.map((_,1)).reduceByKey(_ + _)
 
 scala> contarP.print()
 ```
+
 Start created context
 
 Send messages to port 9999 and receive on Spark
@@ -326,4 +327,94 @@ scala>  ssc.start()
 
 scala>  ssc.awaitTermination()
 ```
+
+### Spark Streaming Kafka
+
+#### Location Strategies
+
+* PreferConsistent: Distribute Partitions Evenly Among Available Executors
+* PreferBrokers: If your executors are on the same hosts as your kafka brokers
+* PreferFixed: Specify an explicit partition-to-host mapping
+
+#### Consumer Strategies
+
+* Subscribe: Subscribe to a fixed collection of topics
+* SubscribePattern: Use a regex to specify topics of interest.
+* Assign: Specify a fixed collection of partitions
+
+#### Kafka parameters
+
+Use Kafka API for Configuration
+
+```
+ val kafkaParams = Map[String, Object](
+      "bootstrap.servers" -> "localhost:9092",//2181",
+      "key.deserializer" -> classOf[StringDeserializer],
+      "value.deserializer" -> classOf[StringDeserializer],
+      "group.id" -> "app-teste",
+      "auto.offset.reset" -> "earliest",
+      "enable.auto.commit" -> (false: java.lang.Boolean)
+    )
+```
+
+#### Topic and DStream creation
+
+Use Kafka Strategy
+
+```
+val topics = Array("topicA")
+    val dstream = KafkaUtils.createDirectStream[String, String](
+      ssc,
+      LocationStrategies.PreferConsistent,
+      ConsumerStrategies.Subscribe[String, String](topics, kafkaParams)
+    )
+```
+
+#### Configure Offsets
+
+OffsetRange (topic, partition, inclusive starting offset, exclusive ending offset)
+
+```
+val offsetRanges = Array(
+      OffsetRange("topicA", 0, 0, 100),
+      OffsetRange("topicA", 1, 0, 100)
+    )
+```
+
+#### Visualizar DStream
+
+Define topic ranges and variables
+
+```
+dstream.foreachRDD { rdd =>
+      // Get the offset ranges in the RDD
+      val offsetRanges = rdd.asInstanceOf[HasOffsetRanges].offsetRanges
+      for (o <- offsetRanges) {
+        println(s"${o.topic} ${o.partition} offsets: ${o.fromOffset} to ${o.untilOffset}")
+      }
+    }
+```
+
+#### Spark submit
+
+Add Kafka Package
+
+``--packages org.apache.spark: spark-streaming-kafka- <kafka version> _ <scale version>: <park version>``
+
+Example
+
+Kafka 0.10.2
+
+```
+$ locate /libs/kafka-clients
+/usr/lib/kafka/libs/kafka-clients-0.10.2-kafka-2.2.0.jar
+```
+
+Scala 2.11.12
+Spark 2.4.3
+
+```
+$ spark-submit --packages org.apache.spark:spark-streaming-kafka-0-10_2.11: 2.4.3 --class AppKafka target/scala-2.11/example_2.11-0.1.jar
+```
+
 
