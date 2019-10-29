@@ -285,3 +285,24 @@ Submit options:
 * driver-cores: Number of allocated cores for a spark driver
 * queue: to run in Yarn queue
 * help
+
+### Spark Streaming
+
+#### Basics
+
+Creating a 2 seconds interval context
+
+```
+scala> import org.apache.spark.SparkContext  \\ shell não
+scala> import org.apache.spark.streaming._
+
+scala> val sc = new SparkContext() \\ shell não
+
+scala> val ssc = new StreamingContext(sc,Seconds(2))
+ssc: org.apache.spark.streaming.StreamingContext = org.apache.spark.streaming.StreamingContext@1b1d93e9
+```
+
+
+
+
+Creating a 
