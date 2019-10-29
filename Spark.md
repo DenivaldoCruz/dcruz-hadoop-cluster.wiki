@@ -272,3 +272,16 @@ combineDF: org.apache.spark.sql.DataFrame = [name: string]
 ``
 spark-submit --class NameList MyJarFile.jar people.json namelist/
 ``
+
+Submit options:
+
+* master: local, yarn, mesos or spark standalone
+* jars: to add jar files
+* driver-java-options: parameters for JVM driver
+* deploy-mode: client or cluster
+* driver-memory: Allocated memory for the spark driver (1G)
+* executor-memory: Allocated memory for an application
+* num-executors: Number of executors to start up an application
+* driver-cores: Number of allocated cores for a spark driver
+* queue: to run in Yarn queue
+* help
