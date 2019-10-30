@@ -40,6 +40,8 @@ alunos_cursosDF.printSchema
 
 val options = Map("path" -> "/user/hive/warehouse") 
 alunos_cursosDF.write.options(options).format("parquet").saveAsTable("dcruz.tb_alunos_cursos")
+
+alunosDF.write.mode(org.apache.spark.sql.SaveMode.Overwrite).option("compression", "snappy").parquet("hdfs://namenode:8020/user/denivaldo/trainning/alunos_parquet_snappy")
 ```
 
 ### Spark SQL Queries
